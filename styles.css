@@ -1679,7 +1679,7 @@ footer {
 .terminal-window {
   width: 100%;
   max-width: 680px;
-  background: #091320;
+  background: var(--panel);
   border: 1px solid var(--line-strong);
   box-shadow: 0 20px 50px rgba(0,0,0,0.8);
   font-family: 'IBM Plex Mono', monospace;
@@ -1688,7 +1688,7 @@ footer {
 }
 
 .term-header {
-  background: #0E1B2D;
+  background: var(--panel-2);
   padding: 10px 16px;
   display: flex;
   align-items: center;
@@ -1745,7 +1745,7 @@ footer {
   align-items: center;
   gap: 10px;
   padding: 12px 18px;
-  background: #0A1626;
+  background: var(--panel);
   border-top: 1px solid var(--line);
 }
 
