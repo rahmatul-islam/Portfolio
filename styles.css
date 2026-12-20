@@ -5,92 +5,17 @@
 /* --------------------------------------------------------------------------
    01. COLOR PALETTES & DESIGN TOKENS
    -------------------------------------------------------------------------- */
+/* Soft study-room palette */
 :root {
-  /* Default: Blueprint Cyan & Coral */
-  --paper: #0E1C2E;
-  --paper-rgb: 14, 28, 46;
-  --panel: #122439;
-  --panel-2: #16304C;
-  --panel-hover: #1A395B;
-  --grid: rgba(234, 242, 251, 0.05);
-  --grid-strong: rgba(234, 242, 251, 0.12);
-  --ink: #EAF2FB;
-  --muted: #7C93AE;
-  --accent: #FF7A45;      /* Coral Orange */
-  --accent-rgb: 255, 122, 69;
-  --accent-2: #5EEAD4;    /* Electric Cyan */
-  --accent-2-rgb: 94, 234, 212;
-  --line: rgba(234, 242, 251, 0.14);
-  --line-strong: rgba(234, 242, 251, 0.28);
-  --card-bg: rgba(18, 36, 57, 0.7);
-  --blur-bg: rgba(14, 28, 46, 0.85);
-  --shadow-glow: 0 10px 30px rgba(var(--accent-2-rgb), 0.15);
-}
-
-/* Theme 2: Emerald Circuit */
-html[data-theme="emerald"] {
-  --paper: #081B15;
-  --paper-rgb: 8, 27, 21;
-  --panel: #0E2920;
-  --panel-2: #13392D;
-  --panel-hover: #194939;
-  --grid: rgba(52, 211, 153, 0.05);
-  --grid-strong: rgba(52, 211, 153, 0.12);
-  --ink: #E6FBF3;
-  --muted: #6FB398;
-  --accent: #F59E0B;      /* Warm Amber */
-  --accent-rgb: 245, 158, 11;
-  --accent-2: #34D399;    /* Mint Emerald */
-  --accent-2-rgb: 52, 211, 153;
-  --line: rgba(52, 211, 153, 0.16);
-  --line-strong: rgba(52, 211, 153, 0.32);
-  --card-bg: rgba(14, 41, 32, 0.7);
-  --blur-bg: rgba(8, 27, 21, 0.85);
-  --shadow-glow: 0 10px 30px rgba(52, 211, 153, 0.18);
-}
-
-/* Theme 3: Amber CAD */
-html[data-theme="amber"] {
-  --paper: #18130E;
-  --paper-rgb: 24, 19, 14;
-  --panel: #231B13;
-  --panel-2: #30241A;
-  --panel-hover: #3E2F21;
-  --grid: rgba(251, 191, 36, 0.05);
-  --grid-strong: rgba(251, 191, 36, 0.12);
-  --ink: #FDF7ED;
-  --muted: #B89C82;
-  --accent: #F43F5E;      /* Neon Rose */
-  --accent-rgb: 244, 63, 94;
-  --accent-2: #FBBF24;    /* Gold Amber */
-  --accent-2-rgb: 251, 191, 36;
-  --line: rgba(251, 191, 36, 0.16);
-  --line-strong: rgba(251, 191, 36, 0.32);
-  --card-bg: rgba(35, 27, 19, 0.7);
-  --blur-bg: rgba(24, 19, 14, 0.85);
-  --shadow-glow: 0 10px 30px rgba(251, 191, 36, 0.18);
-}
-
-/* Theme 4: Deep Amethyst */
-html[data-theme="amethyst"] {
-  --paper: #120E22;
-  --paper-rgb: 18, 14, 34;
-  --panel: #1A1433;
-  --panel-2: #241C47;
-  --panel-hover: #2E235C;
-  --grid: rgba(192, 132, 252, 0.05);
-  --grid-strong: rgba(192, 132, 252, 0.12);
-  --ink: #F5EDFD;
-  --muted: #9588C0;
-  --accent: #38BDF8;      /* Sky Blue */
-  --accent-rgb: 56, 189, 248;
-  --accent-2: #C084FC;    /* Radiant Purple */
-  --accent-2-rgb: 192, 132, 252;
-  --line: rgba(192, 132, 252, 0.16);
-  --line-strong: rgba(192, 132, 252, 0.32);
-  --card-bg: rgba(26, 20, 51, 0.7);
-  --blur-bg: rgba(18, 14, 34, 0.85);
-  --shadow-glow: 0 10px 30px rgba(192, 132, 252, 0.18);
+  --paper: #e3f1fb; --paper-rgb: 227,241,251;
+  --panel: #f4f9fd; --panel-2: #dcedf9; --panel-hover: #cce3f3;
+  --grid: transparent; --grid-strong: transparent;
+  --ink: #1d4668; --muted: #5b7d9a;
+  --accent: #ffb866; --accent-rgb: 255,184,102;
+  --accent-2: #6fae8f; --accent-2-rgb: 111,174,143;
+  --line: rgba(29,70,104,0.14); --line-strong: rgba(29,70,104,0.28);
+  --card-bg: rgba(244,249,253,0.85); --blur-bg: rgba(244,249,253,0.92);
+  --shadow-glow: 0 10px 30px rgba(29,70,104,0.10);
 }
 
 /* --------------------------------------------------------------------------
@@ -109,9 +34,7 @@ html {
 
 body {
   background-color: var(--paper);
-  background-image:
-    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 28px);
+  background-image: radial-gradient(ellipse at 75% 10%, #f4f9fd 0%, var(--paper) 65%);
   color: var(--ink);
   font-family: 'IBM Plex Sans', 'Hind Siliguri', sans-serif;
   overflow-x: hidden;
@@ -161,7 +84,7 @@ button {
   background: var(--accent-2);
 }
 
-/* Background Interactive Canvas */
+/* Background canvas (legacy script safely skips when absent) */
 #bgCanvas {
   position: fixed;
   top: 0;
@@ -2103,4 +2026,12 @@ footer {
   #resumeModal .modal-close-icon {
     display: none;
   }
+}
+
+/* Accessible focus and quiet, light visual treatment */
+:focus-visible { outline: 3px solid #1d4668; outline-offset: 3px; }
+button, a { color: inherit; }
+.crop, .titleblock { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
