@@ -7,12 +7,12 @@
 .topo-card {
   --tp-cyan: var(--accent-2);
   --tp-cyan-rgb: var(--accent-2-rgb);
-  --tp-purple: #c084fc;
+  --tp-purple: var(--accent-2);
   --tp-purple-rgb: 192, 132, 252;
-  --tp-green: #34d399;
+  --tp-green: var(--accent-2);
   --tp-green-rgb: 52, 211, 153;
-  --tp-red: #f87171;
-  --tp-amber: #fbbf24;
+  --tp-red: var(--ink);
+  --tp-amber: var(--ink);
 
   background: var(--card-bg);
   border: 1px solid var(--line-strong);
