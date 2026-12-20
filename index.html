@@ -37,8 +37,7 @@
 <div class="crop tl"></div><div class="crop tr"></div>
 <div class="crop bl"></div><div class="crop br"></div>
 
-<!-- Background Interactive Canvas Grid -->
-<canvas id="bgCanvas"></canvas>
+
 
 <!-- Top Navigation -->
 <nav id="mainNav">
@@ -141,6 +140,9 @@
 
   <!-- HERO SECTION -->
   <section class="hero" id="hero">
+    <canvas id="roomCanvas" aria-label="A softly lit 3D study room with a desk, laptop, books, plant, and warm lamp"></canvas>
+    <div class="studio-name" id="studioName" aria-hidden="true"></div>
+    <button class="lamp-toggle" id="lampToggle" type="button" aria-pressed="true">Lamp on</button>
     <div class="hero-left">
       <div class="hero-tag">
         <span class="tag-pulse"></span>
@@ -828,6 +830,7 @@
 
     <div class="projects-grid">
       <article class="proj-card reveal" data-category="mobile" data-proj-id="proj1">
+        <img class="project-shot" src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"%3E%3Crect width="640" height="360" fill="%23dcedf9"/%3E%3Ccircle cx="500" cy="90" r="55" fill="%23f4f9fd"/%3E%3Cpath d="M0 290 Q160 220 320 290 T640 270 V360 H0" fill="%236fae8f" opacity=".45"/%3E%3C/svg%3E" alt="Project preview placeholder" loading="lazy">
         <div class="proj-top">
           <span class="proj-fig">FIG. 01 // FLUTTER-FINANCE</span>
           <span class="proj-status status-built">COMPLETED PROJECT</span>
@@ -870,6 +873,7 @@
       </article>
 
       <article class="proj-card reveal" data-category="java" data-proj-id="proj2">
+        <img class="project-shot" src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"%3E%3Crect width="640" height="360" fill="%23dcedf9"/%3E%3Ccircle cx="500" cy="90" r="55" fill="%23f4f9fd"/%3E%3Cpath d="M0 290 Q160 220 320 290 T640 270 V360 H0" fill="%236fae8f" opacity=".45"/%3E%3C/svg%3E" alt="Project preview placeholder" loading="lazy">
         <div class="proj-top">
           <span class="proj-fig">FIG. 02 // JAVA-DESKTOP</span>
           <span class="proj-status status-built">COMPLETED PROJECT</span>
@@ -913,6 +917,7 @@
       </article>
 
       <article class="proj-card reveal" data-category="mobile ai" data-proj-id="proj3">
+        <img class="project-shot" src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"%3E%3Crect width="640" height="360" fill="%23dcedf9"/%3E%3Ccircle cx="500" cy="90" r="55" fill="%23f4f9fd"/%3E%3Cpath d="M0 290 Q160 220 320 290 T640 270 V360 H0" fill="%236fae8f" opacity=".45"/%3E%3C/svg%3E" alt="Project preview placeholder" loading="lazy">
         <div class="proj-top">
           <span class="proj-fig">FIG. 03 // CIVIC-AI-GIS</span>
           <span class="proj-status status-built">COMPLETED PROJECT</span>
@@ -955,6 +960,7 @@
       </article>
 
       <article class="proj-card reveal" data-category="java" data-proj-id="proj4">
+        <img class="project-shot" src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"%3E%3Crect width="640" height="360" fill="%23dcedf9"/%3E%3Ccircle cx="500" cy="90" r="55" fill="%23f4f9fd"/%3E%3Cpath d="M0 290 Q160 220 320 290 T640 270 V360 H0" fill="%236fae8f" opacity=".45"/%3E%3C/svg%3E" alt="Project preview placeholder" loading="lazy">
         <div class="proj-top">
           <span class="proj-fig">FIG. 04 // JAVA-HR</span>
           <span class="proj-status status-built">COMPLETED PROJECT</span>
@@ -997,6 +1003,7 @@
       </article>
 
       <article class="proj-card reveal" data-category="mobile ai" data-proj-id="proj5">
+        <img class="project-shot" src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"%3E%3Crect width="640" height="360" fill="%23dcedf9"/%3E%3Ccircle cx="500" cy="90" r="55" fill="%23f4f9fd"/%3E%3Cpath d="M0 290 Q160 220 320 290 T640 270 V360 H0" fill="%236fae8f" opacity=".45"/%3E%3C/svg%3E" alt="Project preview placeholder" loading="lazy">
         <div class="proj-top">
           <span class="proj-fig">FIG. 05 // FACE-ATTENDANCE</span>
           <span class="proj-status status-built">COMPLETED PROJECT</span>
@@ -1037,6 +1044,7 @@
       </article>
 
       <article class="proj-card reveal" data-category="java" data-proj-id="proj6">
+        <img class="project-shot" src="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"%3E%3Crect width="640" height="360" fill="%23dcedf9"/%3E%3Ccircle cx="500" cy="90" r="55" fill="%23f4f9fd"/%3E%3Cpath d="M0 290 Q160 220 320 290 T640 270 V360 H0" fill="%236fae8f" opacity=".45"/%3E%3C/svg%3E" alt="Project preview placeholder" loading="lazy">
         <div class="proj-top">
           <span class="proj-fig">FIG. 06 // LEARNING-JAVA-DSA</span>
           <span class="proj-status status-live">LEARNING PROJECT</span>
@@ -1401,6 +1409,7 @@
 <script src="viz-core.js"></script>
 <script src="topology.js"></script>
 <script src="visualizer.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

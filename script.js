@@ -958,6 +958,71 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
+     18. LIGHT-BLUE STUDY ROOM HERO
+     ------------------------------------------------------------------------ */
+  function initStudioRoom() {
+    const canvas = document.getElementById('roomCanvas');
+    if (!canvas || !window.THREE) return;
+    const THREE = window.THREE;
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe3f1fb);
+    scene.fog = new THREE.Fog(0xe3f1fb, 11, 25);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const mat = (color, roughness=0.8) => new THREE.MeshStandardMaterial({ color, roughness });
+    const room = new THREE.Group(); scene.add(room);
+    const floor = new THREE.Mesh(new THREE.BoxGeometry(14, .18, 8), mat(0xd5e8f5)); floor.position.set(0,-1.5,-1); floor.receiveShadow=true; room.add(floor);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(14,8,.15), mat(0xeaf5fc)); back.position.set(0,2,-5); room.add(back);
+    const side = new THREE.Mesh(new THREE.BoxGeometry(.15,8,8), mat(0xd9edf9)); side.position.set(-7,2,-1); room.add(side);
+    const wood=mat(0xb98255), dark=mat(0x294c68), screen=mat(0x82b6d1,.3), leaf=mat(0x6fae8f), pot=mat(0xc77858);
+    const box=(w,h,d,material,x,y,z,parent=room)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m; };
+    // desk and legs
+    box(5.4,.2,2.1,wood,0,-.15,-1.4);
+    [-2.4,2.4].forEach(x=>[-2.1,-.7].forEach(z=>box(.14,2.5,.14,wood,x,-1.4,z)));
+    // laptop
+    box(1.55,.12,1,dark,.2,.02,-1.7);
+    const monitor=box(1.55,1,.12,dark,.2,.58,-2.12); monitor.rotation.x=-.08;
+    box(1.3,.72,.025,screen,.2,.6,-2.045);
+    // tidy book stack
+    box(.85,.16,.65,mat(0x799bb5),-1.5,.05,-1.8); box(.75,.17,.6,mat(0xdba66e),-1.45,.21,-1.8); box(.9,.16,.62,mat(0x9bb9a2),-1.48,.38,-1.8);
+    // potted plant and gently swaying leaves
+    const plant=new THREE.Group(); plant.position.set(2,-.02,-1.7); room.add(plant);
+    const vessel=new THREE.Mesh(new THREE.CylinderGeometry(.32,.24,.55,16),pot); vessel.position.y=.28; vessel.castShadow=true; plant.add(vessel);
+    const foliage=new THREE.Group(); foliage.position.y=.55; plant.add(foliage);
+    for(let i=0;i<7;i++){const a=i*Math.PI*2/7; const l=new THREE.Mesh(new THREE.SphereGeometry(.18,.8,8),leaf); l.scale.set(.62,1.8,.45); l.position.set(Math.cos(a)*.28,.38+(i%2)*.12,Math.sin(a)*.2); l.rotation.z=-Math.cos(a)*.5; l.castShadow=true; foliage.add(l);}
+    // articulated warm desk lamp
+    const lamp=new THREE.Group(); lamp.position.set(-2,-.02,-1.6); room.add(lamp);
+    const metal=mat(0x536f83,.35);
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,.13,20),metal); base.position.y=.13; lamp.add(base);
+    const arm=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,1.05,12),metal); arm.position.set(.05,.7,0); arm.rotation.z=-.35; lamp.add(arm);
+    const shade=new THREE.Mesh(new THREE.ConeGeometry(.38,.48,20,1,true),mat(0xffc878)); shade.position.set(.34,1.22,0); shade.rotation.z=Math.PI; lamp.add(shade);
+    const point=new THREE.PointLight(0xffc878,1.5,6); point.position.set(.35,1,-.1); lamp.add(point);
+    const spot=new THREE.SpotLight(0xffd39b,2.2,8,Math.PI/5,.45,1); spot.position.set(.35,1.1,0); spot.target.position.set(.8,-.12,-1.3); lamp.add(spot,spot.target); spot.castShadow=true;
+    scene.add(new THREE.HemisphereLight(0xf7fbff,0x8aa9bd,1.6));
+    const key=new THREE.DirectionalLight(0xffffff,1.2); key.position.set(-3,7,5); key.castShadow=true; scene.add(key);
+    // dust motes
+    const moteGeo=new THREE.BufferGeometry(), positions=[];
+    for(let i=0;i<70;i++) positions.push((Math.random()-.5)*8,Math.random()*4-1,(Math.random()-.5)*5-1);
+    moteGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.75})); scene.add(motes);
+    const name=document.getElementById('studioName');
+    if(name && !name.childElementCount) 'Ratul'.split('').forEach((letter,i)=>{const span=document.createElement('span'); span.textContent=letter; span.style.animationDelay=`${i*.12}s`; name.appendChild(span);});
+    const toggle=document.getElementById('lampToggle');
+    toggle?.addEventListener('click',()=>{const on=toggle.getAttribute('aria-pressed')!=='true'; toggle.setAttribute('aria-pressed',String(on)); toggle.textContent=on?'Lamp on':'Lamp off'; point.intensity=on?1.5:0; spot.intensity=on?2.2:0;});
+    let active=false, frame=0;
+    const staticMode=innerWidth<700 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||500; renderer.setSize(w,h,false); camera.aspect=w/h; camera.position.set(w<700?0:0.3,2.2,w<700?12:10); camera.lookAt(0,.1,-1.5); renderer.render(scene,camera);}
+    function animate(t){if(!active)return; frame=requestAnimationFrame(animate); foliage.rotation.z=Math.sin(t*.0007)*.045; motes.rotation.y=t*.000015; renderer.render(scene,camera);}
+    resize(); window.addEventListener('resize',resize);
+    if(!staticMode && 'IntersectionObserver' in window){new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active) frame=requestAnimationFrame(animate); else cancelAnimationFrame(frame);},{threshold:.05}).observe(document.getElementById('hero'));}
+    else { foliage.rotation.z=0; renderer.render(scene,camera); }
+  }
+  initStudioRoom();
+
+  /* ------------------------------------------------------------------------
      17. CONCURRENCY & DSA LEARNING LABS (section 2.4)
      ------------------------------------------------------------------------ */
   // Browser-based educational simulation only. The Concurrency Lab + BST Lab
